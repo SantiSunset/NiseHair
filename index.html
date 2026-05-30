@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Studio Nise Hair - Especialistas em beleza, terapia capilar, maquiagem, penteados e manicure em Porto Alegre. Qualidade premium com profissionais experientes.">
+    <meta name="keywords" content="salão de beleza, corte de cabelo, maquiagem, penteado, manicure, pedicure, porto alegre, estética, alongamento de unhas">
+    <meta name="author" content="Studio Nise Hair">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="language" content="Portuguese-BR">
+    <meta name="revisit-after" content="7 days">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://studionisehair.com.br/">
+    <meta property="og:title" content="Studio Nise Hair | Especialistas em Beleza em Porto Alegre">
+    <meta property="og:description" content="Salão de beleza premium com especialistas em cortes, maquiagem, manicure e terapia capilar. Transforme sua beleza com qualidade e profissionalismo.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&q=80&w=1200">
+    <meta property="og:site_name" content="Studio Nise Hair">
+    <meta property="og:locale" content="pt_BR">
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://studionisehair.com.br/">
+    <meta property="twitter:title" content="Studio Nise Hair | Especialistas em Beleza">
+    <meta property="twitter:description" content="Salão de beleza premium em Porto Alegre. Cortes, maquiagem, manicure e mais.">
+    <meta property="twitter:image" content="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&q=80&w=1200">
+    
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://studionisehair.com.br/">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90' fill='%23C99E8B'>✂</text></svg>">
+    
+    <title>Studio Nise Hair | Especialistas em Beleza e Estética em Porto Alegre</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            light: '#FAF5F5',   // Fundo claro/nude
+                            primary: '#C99E8B', // Tom principal (Rosê/Cobre)
+                            dark: '#2D2D2D',    // Textos principais escuros
+                            accent: '#D4AF37'   // Dourado para botões e destaques
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(30px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideInLeft: {
+                            '0%': { opacity: '0', transform: 'translateX(-30px)' },
+                            '100%': { opacity: '1', transform: 'translateX(0)' },
+                        },
+                        slideInRight: {
+                            '0%': { opacity: '0', transform: 'translateX(30px)' },
+                            '100%': { opacity: '1', transform: 'translateX(0)' },
+                        },
+                        scaleIn: {
+                            '0%': { opacity: '0', transform: 'scale(0.95)' },
+                            '100%': { opacity: '1', transform: 'scale(1)' },
+                        },
+                    },
+                    animation: {
+                        fadeInUp: 'fadeInUp 0.8s ease-out forwards',
+                        fadeIn: 'fadeIn 0.8s ease-out forwards',
+                        slideInLeft: 'slideInLeft 0.8s ease-out forwards',
+                        slideInRight: 'slideInRight 0.8s ease-out forwards',
+                        scaleIn: 'scaleIn 0.6s ease-out forwards',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <style>
+        html { scroll-behavior: smooth; }
+        .hero-bg {
+            background-image: linear-gradient(rgba(45, 45, 45, 0.65), rgba(45, 45, 45, 0.65)), url('https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&q=80&w=1920');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        /* Intersection Observer animations */
+        .fade-in-up-element {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        
+        .fade-in-up-element.animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .service-card {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        
+        .service-card.animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .gallery-item {
+            opacity: 0;
+            transform: scale(0.95);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        
+        .gallery-item.animate {
+            opacity: 1;
+            transform: scale(1);
+        }
+        
+        /* Stagger animation delays */
+        .service-card:nth-child(1).animate { animation-delay: 0.1s; }
+        .service-card:nth-child(2).animate { animation-delay: 0.2s; }
+        .service-card:nth-child(3).animate { animation-delay: 0.3s; }
+        .service-card:nth-child(4).animate { animation-delay: 0.4s; }
+        
+        .gallery-item:nth-child(1).animate { animation-delay: 0.05s; }
+        .gallery-item:nth-child(2).animate { animation-delay: 0.1s; }
+        .gallery-item:nth-child(3).animate { animation-delay: 0.15s; }
+        .gallery-item:nth-child(4).animate { animation-delay: 0.2s; }
+        .gallery-item:nth-child(5).animate { animation-delay: 0.25s; }
+        .gallery-item:nth-child(6).animate { animation-delay: 0.3s; }
+        .gallery-item:nth-child(7).animate { animation-delay: 0.35s; }
+        
+        /* Button animations */
+        .btn-primary {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        
+        .btn-primary:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+        
+        /* Link hover effects */
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #C99E8B, #D4AF37);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+    </style>
+    
+    <!-- Schema.org Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "LocalBusiness",
+        "name": "Studio Nise Hair",
+        "image": "https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&q=80&w=1200",
+        "description": "Salão de beleza especializado em cortes, maquiagem, penteados, manicure e terapia capilar",
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Assis Brasil 1864, sala 16",
+            "addressLocality": "Porto Alegre",
+            "addressRegion": "RS",
+            "postalCode": "90110-160",
+            "addressCountry": "BR"
+        },
+        "telephone": "+55 51 3508-4160",
+        "url": "https://studionisehair.com.br",
+        "sameAs": [
+            "https://www.instagram.com/studionisehair/",
+            "https://wa.me/555135084160"
+        ],
+        "priceRange": "$$",
+        "openingHoursSpecification": [
+            {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+                "opens": "09:00",
+                "closes": "19:00"
+            },
+            {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": ["Sunday", "Monday"],
+                "opens": "00:00",
+                "closes": "00:00"
+            }
+        ],
+        "service": [
+            {
+                "@type": "Service",
+                "name": "Maquiagem e Penteado",
+                "description": "Produção completa para festas e eventos"
+            },
+            {
+                "@type": "Service",
+                "name": "Cortes & Químicas",
+                "description": "Transformação visual com técnicas de visagismo"
+            },
+            {
+                "@type": "Service",
+                "name": "Manicure & Pedicure",
+                "description": "Cuidado essencial com higiene e acabamento perfeito"
+            },
+            {
+                "@type": "Service",
+                "name": "Esmaltação & Alongamento",
+                "description": "Técnicas modernas como gel e softgel"
+            }
+        ]
+    }
+    </script>
+</head>
+<body class="font-sans text-brand-dark bg-brand-light antialiased">
+
+    <nav class="bg-white shadow-sm fixed w-full z-50 animate-fadeIn">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20">
+                <div class="flex items-center">
+                    <span class="font-serif text-2xl font-semibold text-brand-primary animate-slideInLeft">Studio Nise Hair</span>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#inicio" class="nav-link text-gray-600 hover:text-brand-primary transition">Início</a>
+                    <a href="#servicos" class="nav-link text-gray-600 hover:text-brand-primary transition">Serviços</a>
+                    <a href="#galeria" class="nav-link text-gray-600 hover:text-brand-primary transition">Galeria</a>
+                    <a href="https://wa.me/555135084160" target="_blank" rel="noopener noreferrer" class="btn-primary bg-brand-primary text-white px-6 py-2 rounded-full hover:bg-opacity-90 transition shadow-sm">
+                        Agendar Horário
+                    </a>
+                </div>
+                
+                <div class="flex items-center md:hidden">
+                    <button id="mobile-menu-button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-menu" class="text-gray-600 hover:text-brand-primary focus:outline-none">
+                        <svg aria-hidden="true" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 shadow-lg absolute w-full">
+            <a href="#inicio" class="block px-4 py-3 text-sm text-gray-600 hover:bg-gray-50 border-b border-gray-50">Início</a>
+            <a href="#servicos" class="block px-4 py-3 text-sm text-gray-600 hover:bg-gray-50 border-b border-gray-50">Serviços</a>
+            <a href="#galeria" class="block px-4 py-3 text-sm text-gray-600 hover:bg-gray-50 border-b border-gray-50">Galeria</a>
+            <a href="https://wa.me/555135084160" target="_blank" rel="noopener noreferrer" class="block px-4 py-4 text-sm text-brand-primary font-medium bg-gray-50 text-center">Agendar Horário</a>
+        </div>
+    </nav>
+
+    <header id="inicio" class="hero-bg h-screen flex items-center justify-center text-center px-4">
+        <div class="max-w-3xl mt-16">
+            <h1 class="font-serif text-5xl md:text-6xl text-white mb-6 drop-shadow-md animate-fadeInUp">Revele a sua melhor versão</h1>
+            <p class="text-lg md:text-xl text-gray-200 mb-10 font-light drop-shadow-sm animate-fadeInUp" style="animation-delay: 0.2s;">
+                Sua beleza cuidada por especialistas. Oferecemos uma experiência completa de bem-estar, saúde capilar e unhas impecáveis.
+            </p>
+            <a href="https://wa.me/555135084160" target="_blank" rel="noopener noreferrer" class="btn-primary inline-block bg-brand-accent text-white font-medium px-8 py-4 rounded-full hover:bg-opacity-90 transform hover:scale-105 shadow-xl animate-fadeInUp" style="animation-delay: 0.4s;">
+                Agende sua Avaliação
+            </a>
+        </div>
+    </header>
+
+    <section id="servicos" class="py-24 px-4 max-w-7xl mx-auto">
+        <div class="fade-in-up-element text-center mb-16">
+            <h2 class="font-serif text-3xl md:text-4xl text-brand-primary mb-4">Nossos Serviços</h2>
+            <div class="w-24 h-1 bg-brand-accent mx-auto rounded-full"></div>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            
+            <div class="service-card bg-white p-8 rounded-2xl shadow-sm border border-gray-50 hover:shadow-lg transition duration-300 text-center group cursor-default">
+                <div class="w-16 h-16 bg-brand-light rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-brand-primary transition duration-300">
+                    <svg aria-hidden="true" class="w-8 h-8 text-brand-primary group-hover:text-white transition duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456zM16.894 20.567L16.5 21.75l-.394-1.183a2.25 2.25 0 00-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 001.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 001.423 1.423l1.183.394-1.183.394a2.25 2.25 0 00-1.423 1.423z"></path></svg>
+                </div>
+                <h3 class="text-xl font-serif mb-3 text-brand-dark">Maquiagem e Penteado</h3>
+                <p class="text-gray-500 text-sm leading-relaxed">Produção completa para festas e eventos. Realce sua beleza com maquiagens impecáveis e penteados duradouros.</p>
+            </div>
+            
+            <div class="service-card bg-white p-8 rounded-2xl shadow-sm border border-gray-50 hover:shadow-lg transition duration-300 text-center group cursor-default">
+                <div class="w-16 h-16 bg-brand-light rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-brand-primary transition duration-300">
+                    <svg aria-hidden="true" class="w-8 h-8 text-brand-primary group-hover:text-white transition duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14.121 14.121L19 19m-7-7l7-7m-7 7l-2.879 2.879M12 12L9.121 9.121m0 5.758a3 3 0 10-4.243-4.243 3 3 0 004.243 4.243z"></path></svg>
+                </div>
+                <h3 class="text-xl font-serif mb-3 text-brand-dark">Cortes & Químicas</h3>
+                <p class="text-gray-500 text-sm leading-relaxed">Transformação visual completa com técnicas de visagismo, mechas e procedimentos químicos seguros.</p>
+            </div>
+            
+            <div class="service-card bg-white p-8 rounded-2xl shadow-sm border border-gray-50 hover:shadow-lg transition duration-300 text-center group cursor-default">
+                <div class="w-16 h-16 bg-brand-light rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-brand-primary transition duration-300">
+                    <svg aria-hidden="true" class="w-8 h-8 text-brand-primary group-hover:text-white transition duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path></svg>
+                </div>
+                <h3 class="text-xl font-serif mb-3 text-brand-dark">Manicure & Pedicure</h3>
+                <p class="text-gray-500 text-sm leading-relaxed">Cuidado essencial para as unhas e cutículas com foco em higiene, acabamento perfeito e relaxamento.</p>
+            </div>
+
+            <div class="service-card bg-white p-8 rounded-2xl shadow-sm border border-gray-50 hover:shadow-lg transition duration-300 text-center group cursor-default lg:col-start-2">
+                <div class="w-16 h-16 bg-brand-light rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-brand-primary transition duration-300">
+                    <svg aria-hidden="true" class="w-8 h-8 text-brand-primary group-hover:text-white transition duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"></path></svg>
+                </div>
+                <h3 class="text-xl font-serif mb-3 text-brand-dark">Esmaltação & Alongamento</h3>
+                <p class="text-gray-500 text-sm leading-relaxed">Técnicas modernas como gel e softgel para unhas impecáveis, brilhantes e de longa durabilidade.</p>
+            </div>
+            
+        </div>
+    </section>
+
+    <section id="galeria" class="py-24 bg-white border-t border-gray-100">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="fade-in-up-element flex flex-col md:flex-row md:justify-between md:items-end mb-12">
+                <div class="mb-6 md:mb-0">
+                    <h2 class="font-serif text-3xl md:text-4xl text-brand-primary mb-4">Portfólio</h2>
+                    <p class="text-gray-500">Confira nossos últimos trabalhos direto do estúdio.</p>
+                </div>
+                <a href="https://www.instagram.com/studionisehair/" target="_blank" rel="noopener noreferrer" class="inline-flex text-sm font-medium text-brand-primary hover:text-brand-accent transition items-center">
+                    Ver mais no Instagram 
+                    <svg aria-hidden="true" class="w-4 h-4 ml-2 transform group-hover:translate-x-1 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                </a>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                
+                <div class="gallery-item aspect-square bg-gray-100 rounded-xl overflow-hidden group relative shadow-sm">
+                    <img src="imagens/570753171471145675_n.jpg" loading="lazy" alt="Trabalho de maquiagem e beleza - Studio Nise Hair" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                </div>
+                
+                <div class="gallery-item aspect-square bg-gray-100 rounded-xl overflow-hidden group relative shadow-sm">
+                    <img src="imagens/625139056837199581_n.jpg" loading="lazy" alt="Corte e penteado profissional - Studio Nise Hair" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                </div>
+                
+                <div class="gallery-item aspect-square bg-gray-100 rounded-xl overflow-hidden group relative shadow-sm">
+                    <img src="imagens/2862922147632032974_n.jpg" loading="lazy" alt="Manicure e design de unhas - Studio Nise Hair" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                </div>
+                
+                <div class="gallery-item aspect-square bg-gray-100 rounded-xl overflow-hidden group relative shadow-sm">
+                    <img src="imagens/3139526421874054823_n.jpg" loading="lazy" alt="Trabalho de estética e beleza - Studio Nise Hair" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                </div>
+
+                <div class="gallery-item aspect-square bg-gray-100 rounded-xl overflow-hidden group relative shadow-sm">
+                    <img src="imagens/4344763221366693273_n.jpg" loading="lazy" alt="Alongamento de unhas gel - Studio Nise Hair" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                </div>
+
+                <div class="gallery-item aspect-square bg-gray-100 rounded-xl overflow-hidden group relative shadow-sm">
+                    <img src="imagens/5551296966642360652_n.jpg" loading="lazy" alt="Serviço de terapia capilar - Studio Nise Hair" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                </div>
+
+                <div class="gallery-item aspect-square bg-gray-100 rounded-xl overflow-hidden group relative shadow-sm">
+                    <img src="imagens/7976685814627828695_n.jpg" loading="lazy" alt="Resultado de beleza e estética - Studio Nise Hair" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-brand-dark text-white py-16">
+        <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-10">
+            <div class="fade-in-up-element">
+                <h4 class="font-serif text-2xl mb-4 text-brand-primary">Studio Nise Hair</h4>
+                <p class="text-gray-400 text-sm mb-4 leading-relaxed">
+                    Nossa missão é realçar a sua beleza natural com profissionalismo, materiais de excelência e dedicação personalizada.
+                </p>
+            </div>
+            <div class="fade-in-up-element" style="animation-delay: 0.1s;">
+                <h4 class="font-serif text-lg mb-4 text-white">Contato</h4>
+                <div class="text-gray-400 text-sm mb-3 flex items-center flex-wrap gap-2">
+                    <span class="mr-1" aria-hidden="true">📞</span> (51) 3508-4160
+                    <a href="https://wa.me/555135084160" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center bg-green-500 text-white text-xs font-semibold px-2.5 py-1 rounded hover:bg-green-600 transition shadow-sm">
+                        <svg aria-hidden="true" class="w-3.5 h-3.5 mr-1" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 0C5.385 0 0 5.385 0 12.031c0 2.128.552 4.195 1.6 6.015L.175 24l6.105-1.597c1.76.953 3.743 1.455 5.751 1.455 6.646 0 12.031-5.385 12.031-12.031C24.062 5.385 18.677 0 12.031 0zm3.626 17.337c-.152.427-.887.818-1.246.852-.331.031-.767.091-2.457-.611-2.029-.844-3.342-2.91-3.443-3.045-.101-.135-.823-1.096-.823-2.091 0-.995.518-1.485.702-1.688.184-.203.404-.253.539-.253.135 0 .27.002.389.006.126.005.295-.05.45.328.169.412.573 1.399.624 1.501.05.101.084.22.017.355-.068.135-.101.22-.203.338-.101.118-.214.253-.304.355-.101.101-.208.212-.09.414.118.203.528.871 1.135 1.415.783.702 1.442.923 1.645 1.025.203.101.321.084.44-.05.118-.135.507-.591.642-.794.135-.203.27-.169.455-.101.185.068 1.181.558 1.384.659.203.101.338.152.389.237.05.084.05.49-.102.917z"/></svg>
+                        WhatsApp
+                    </a>
+                </div>
+                <p class="text-gray-400 text-sm mb-3 flex items-center">
+                    <span class="mr-2" aria-hidden="true">📸</span> <a href="https://www.instagram.com/studionisehair/" target="_blank" rel="noopener noreferrer" class="hover:text-brand-primary transition">@studionisehair</a>
+                </p>
+                <p class="text-gray-400 text-sm flex items-center">
+                    <span class="mr-2" aria-hidden="true">📍</span> Assis Brasil 1864, sala 16, Passo da Areia, Porto Alegre. 
+                </p>
+            </div>
+            <div class="fade-in-up-element" style="animation-delay: 0.2s;">
+                <h4 class="font-serif text-lg mb-4 text-white">Horário de Atendimento</h4>
+                <p class="text-gray-400 text-sm mb-2">Terça a Sábado: 09:00 às 19:00</p>
+                <p class="text-gray-400 text-sm text-brand-primary">Domingo e Segunda: Fechado</p>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 mt-12 pt-8 border-t border-gray-700 text-center flex flex-col md:flex-row justify-between items-center text-xs text-gray-500">
+            <p>&copy; 2026 Studio Nise Hair. Todos os direitos reservados.</p>
+            <p class="mt-4 md:mt-0">Desenvolvido com sofisticação.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Mobile menu toggle
+            const btn = document.getElementById('mobile-menu-button');
+            const menu = document.getElementById('mobile-menu');
+            const links = menu.querySelectorAll('#mobile-menu a');
+
+            const toggleMenu = () => {
+                const isHidden = menu.classList.contains('hidden');
+                menu.classList.toggle('hidden');
+                btn.setAttribute('aria-expanded', !isHidden);
+            };
+
+            btn.addEventListener('click', toggleMenu);
+
+            links.forEach(link => {
+                link.addEventListener('click', () => {
+                    menu.classList.add('hidden');
+                    btn.setAttribute('aria-expanded', 'false');
+                });
+            });
+
+            // Intersection Observer for scroll animations
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            // Observe fade-in-up-element
+            document.querySelectorAll('.fade-in-up-element').forEach(el => {
+                observer.observe(el);
+            });
+
+            // Observe service cards
+            document.querySelectorAll('.service-card').forEach(el => {
+                observer.observe(el);
+            });
+
+            // Observe gallery items
+            document.querySelectorAll('.gallery-item').forEach(el => {
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>
